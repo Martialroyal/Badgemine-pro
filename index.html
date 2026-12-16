@@ -80,6 +80,13 @@
       }
     }
   </style>
+  <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BadgeMine Pro">
+<link rel="apple-touch-icon" href="./icon-192.png">
+
 </head>
 <body class="min-h-screen flex flex-col selection:bg-amber-400 selection:text-slate-950">
 
@@ -5727,6 +5734,19 @@
       };
       reader.readAsText(file);
     }
+    </script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch((err) => {
+        console.error('Erreur Service Worker :', err);
+      });
+    });
+  }
+</script>
+</body>
+</html>
+
 
   </script>
 </body>
